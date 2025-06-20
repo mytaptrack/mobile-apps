@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.sent.SentItemDetails">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        <LinearLayout
+            style="@style/list_item_row">
+            <TextView
+                style="@style/label"
+                android:text="@string/student_label"/>
+            <TextView
+                android:id="@+id/studentName"
+                style="@style/value"
+                android:text="Student Name"/>
+        </LinearLayout>
+        <LinearLayout
+            style="@style/list_item_row">
+            <TextView
+                style="@style/label"
+                android:text="@string/behavior_label"/>
+            <TextView
+                android:id="@+id/behaviorName"
+                style="@style/value"
+                android:text="Behavior Name"/>
+        </LinearLayout>
+        <LinearLayout
+            style="@style/list_item_row">
+            <TextView
+                style="@style/label"
+                android:text="@string/timestamp_label"/>
+            <TextView
+                android:id="@+id/time"
+                style="@style/value"
+                android:text="01/01/2024 1:00:00 pm"/>
+        </LinearLayout>
+        <LinearLayout
+            android:id="@+id/duration_line"
+            style="@style/list_item_row">
+            <TextView
+                style="@style/label"
+                android:text="@string/duration"/>
+            <TextView
+                android:id="@+id/duration"
+                style="@style/value"
+                android:layout_width="wrap_content"
+                android:text="10"/>
+            <TextView
+                android:id="@+id/duration_unit"
+                style="@style/value"
+                android:text="seconds"/>
+        </LinearLayout>
+        <LinearLayout
+            style="@style/list_item_row"
+            android:gravity="center">
+            <Button
+                android:id="@+id/delete_button"
+                style="@style/button_light"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/delete" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

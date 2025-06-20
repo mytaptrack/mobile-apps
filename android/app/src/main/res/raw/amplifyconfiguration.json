@@ -1,0 +1,74 @@
+{
+  "api": {
+    "plugins": {
+      "awsAPIPlugin": {
+        "Api": {
+          "endpointType": "GraphQL",
+          "endpoint": "https://z3q5kfmyyva43jlij336fcct44.appsync-api.us-west-2.amazonaws.com/graphql",
+          "region": "us-west-2",
+          "authorizationType": "AMAZON_COGNITO_USER_POOLS"
+        }
+      }
+    }
+  },
+  "auth": {
+    "plugins": {
+      "awsCognitoAuthPlugin": {
+        "IdentityManager": {
+          "Default": {}
+        },
+        "CredentialsProvider": {
+          "CognitoIdentity": {
+            "Default": {
+              "PoolId": "us-west-2:0eb72496-658a-4e06-ba49-fbed1ad319ca",
+              "Region": "us-west-2"
+            }
+          }
+        },
+        "CognitoUserPool": {
+          "Default": {
+            "PoolId": "us-west-2_Gw7zVNGLF",
+            "AppClientId": "3kf7j8o0a66ukl3vkg57galh6u",
+            "Region": "us-west-2"
+          }
+        },
+        "Auth": {
+          "Default": {
+            "authenticationFlowType": "USER_SRP_AUTH",
+            "socialProviders": [
+              "GOOGLE"
+            ],
+            "usernameAttributes": [
+              "EMAIL"
+            ],
+            "signupAttributes": [
+              "EMAIL"
+            ],
+            "passwordProtectionSettings": {
+              "passwordPolicyMinLength": 6,
+              "passwordPolicyCharacters": []
+            },
+            "mfaConfiguration": "OFF",
+            "mfaTypes": [],
+            "verificationMechanisms": [
+              "EMAIL"
+            ],
+            "OAuth": {
+              "WebDomain": "mytaptrack.auth.us-west-2.amazoncognito.com",
+              "AppClientId": "3kf7j8o0a66ukl3vkg57galh6u",
+              "SignInRedirectURI": "mytaptrack://",
+              "SignOutRedirectURI": "mytaptrack://",
+              "Scopes": [
+                "phone",
+                "email",
+                "openid",
+                "profile",
+                "aws.cognito.signin.user.admin"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

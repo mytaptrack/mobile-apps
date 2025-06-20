@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="GreenText" parent="TextAppearance.AppCompat">
+<!--        <item name="android:textColor">#00FF00</item>-->
+    </style>
+
+    <style name="behavior_layout">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+    </style>
+    <style name="header_text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textSize">14pt</item>
+    </style>
+    <style name="sub_header_text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:textSize">12pt</item>
+    </style>
+    <style name="page_title">
+<!--        <item name="android:background">#f0f8ff</item>-->
+    </style>
+    <style name="button_link">
+<!--        <item name="android:background">#f0f8ff</item>-->
+    </style>
+    <style name="button_light" parent="Widget.AppCompat.Button.Borderless.Colored">
+        <item name="android:textSize">18sp</item>
+        <item name="android:backgroundTintMode">add</item>
+        <item name="android:backgroundTint">@color/mtt_prim_light</item>
+        <item name="android:textColor">@color/mtt_link_text</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:textStyle"></item>
+    </style>
+    <style name="behavior_name">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="toggle">
+        <item name="android:height">30dp</item>
+
+        <!-- active thumb & track color (30% transparency) -->
+        <item name="android:trackTint">@color/mtt_text_dark</item>
+
+        <!-- inactive thumb color -->
+        <item name="colorSwitchThumbNormal">#f1f1f1
+        </item>
+
+        <!-- inactive track color (30% transparency) -->
+        <item name="android:colorForeground">#42221f1f
+        </item>
+    </style>
+    <style name="subtitle">
+        <item name="android:textSize">25sp</item>
+    </style>
+    <style name="label">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
+    <style name="value">
+        <item name="android:textSize">20sp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginLeft">5dp</item>
+    </style>
+    <style name="list_item_row">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:layout_marginBottom">3dp</item>
+    </style>
+    <style name="list_item_text">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+    <style name="list_item_icon">
+        <item name="android:layout_height">22dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_weight">0</item>
+    </style>
+
+    <style name="list_item_text_small">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+    <style name="list_item_icon_small">
+        <item name="android:layout_height">16dp</item>
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_marginTop">3dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:layout_weight">0</item>
+    </style>
+    <style name="container">
+        <item name="android:paddingLeft">20dp</item>
+        <item name="android:paddingRight">20dp</item>
+        <item name="android:background">?attr/colorSurface</item>
+<!--        <item name="android:background">@color/grey</item>-->
+    </style>
+    <style name="section">
+        <item name="android:background">@color/white</item>
+<!--        <item name="android:background">@android:color/system_accent1_0</item>-->
+        <item name="android:radius">10dp</item>
+    </style>
+</resources>

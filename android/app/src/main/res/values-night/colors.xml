@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="titleBackground">#2222aaff</color>
+    <color name="backgroundColor">#000</color>
+    <color name="textColor">#EEE</color>
+
+    <color name="mtt_prim_light">#000f07ff</color>
+    <color name="mtt_prim_light_active">#00000000</color>
+    <color name="mtt_prim_light_text">#40435E</color>
+    <color name="mtt_prim_dark">#FF001eff</color>
+    <color name="mtt_prim_dark_active">#FF007bff</color>
+    <color name="mtt_prim_dark_text">#fff</color>
+    <color name="mtt_text">#40435E</color>
+    <color name="mtt_text_light">#aaa</color>
+    <color name="mtt_text_dark">#40435E</color>
+    <color name="mtt_background">#fff</color>
+    <color name="mtt_success">#6c6</color>
+    <color name="mtt_link_text">#FF007bff</color>
+
+    <color name="grey">#EEEEEE</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="link">#2196F3</color>
+    <color name="blink_on">#f0f8ff</color>
+</resources>

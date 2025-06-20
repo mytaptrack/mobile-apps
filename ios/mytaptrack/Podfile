@@ -1,0 +1,6 @@
+
+# Add this line to include the library for QR code scanning
+target 'mytaptrack' do
+  use_frameworks!
+  pod 'QRCodeReader.swift', '~> 10.0'
+end
