@@ -1,27 +1,16 @@
 package com.mytaptrack.ui.settings
 
-import android.app.ActionBar
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
-import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
-import android.widget.Switch
-import androidx.activity.OnBackPressedCallback
-import androidx.activity.addCallback
-import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import androidx.navigation.NavController
 import androidx.navigation.fragment.findNavController
-import com.google.android.material.switchmaterial.SwitchMaterial
 import com.mytaptrack.R
 import com.mytaptrack.models.TrackingTargets
 import androidx.appcompat.widget.SwitchCompat
-
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
 
 /**
  * A simple [Fragment] subclass.
@@ -30,13 +19,6 @@ import androidx.appcompat.widget.SwitchCompat
  */
 class TrackingTools() : Fragment() {
     private lateinit var intervalSubOps: LinearLayout
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        var nav = findNavController();
-        var activity = requireActivity()
-    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

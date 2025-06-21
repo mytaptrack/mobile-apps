@@ -9,6 +9,7 @@
     <string name="offline">Enable Offline Mode</string>
     <string name="students">Students</string>
     <string name="scan_qr">Scan QrCode</string>
+    <string name="config_scan_qr">Scan Config QrCode</string>
     <string name="reload_students">Reload Data</string>
     <string name="antecedents">Antecedents</string>
     <string name="student_list_description">The list of students</string>

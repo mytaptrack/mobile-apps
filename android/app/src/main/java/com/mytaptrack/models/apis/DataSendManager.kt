@@ -126,7 +126,7 @@ class DataSendManager {
         }
 
     init {
-        val userSettings = FileUtils.getInstance()
+        val userSettings = FileUtils.instance()
         val apiEnc = userSettings?.string("api-enc")
         if (apiEnc == "MTTE") {
             val serializedData = userSettings.string("api-pendingEvents")
@@ -352,7 +352,7 @@ class DataSendManager {
     private fun savePending() {
         val encodedObject = Json.encodeToString(_queue)
         val encryptedData = encodedObject.encrypt()
-        val userSettings = FileUtils.getInstance()!!
+        val userSettings = FileUtils.instance()!!
         activity!!.runOnUiThread {
             userSettings.writeData("api-pendingEvents", encryptedData)
             userSettings.writeData("api-enc", "MTTE")

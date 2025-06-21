@@ -8,8 +8,8 @@ class MttQLTarget(student: QLStudentSummary): IMttTarget {
     private var _raw = student
     private val _localId = IMttTarget.getMttTargetIndex()
 
-    private val _rawBehaviors: List<IMttBehavior> = _raw.behaviors?.map { it ->
-        MttQLBehavior(it, _raw) as IMttBehavior
+    private val _rawBehaviors: List<IMttBehavior> = _raw.behaviors?.map {
+        MttQLBehavior(it, _raw)
     } ?: listOf()
 
     private var _abc = if(student.abc != null)
@@ -67,7 +67,7 @@ class MttQLTarget(student: QLStudentSummary): IMttTarget {
     fun loadUpdates(nv: QLStudentSummary) {
         _raw = nv
         for(nb in nv.behaviors ?: arrayListOf()) {
-            var existing = behaviors.firstOrNull {
+            val existing = behaviors.firstOrNull {
                 it.id == nb.id
             }
 

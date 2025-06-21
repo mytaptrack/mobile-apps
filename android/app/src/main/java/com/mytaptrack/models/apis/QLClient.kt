@@ -50,10 +50,14 @@ class UpdateDataInReportModel {
 
 class QLClient {
     companion object {
-        private var instance = QLClient()
+        private const val TAG = "GraphQLClient"
+        private var _instance: QLClient? = null
 
         fun getInstance(): QLClient {
-            return instance
+            if(_instance == null) {
+                _instance = QLClient()
+            }
+            return _instance!!
         }
     }
 
@@ -579,7 +583,6 @@ class QLClient {
         val query = if(params != null) SimpleGraphQLRequest<T>(document, params, resultType, GsonVariablesSerializer()) else SimpleGraphQLRequest<T>(document, resultType, GsonVariablesSerializer())
 
         val future = CompletableFuture<T>()
-
         Thread {
             Amplify.API.query(query, {
                 if (it.hasErrors()) {

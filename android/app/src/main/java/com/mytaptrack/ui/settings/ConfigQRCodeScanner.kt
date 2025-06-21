@@ -1,0 +1,111 @@
+package com.mytaptrack.ui.settings
+
+import android.os.Bundle
+import android.util.Log
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
+import com.budiyev.android.codescanner.AutoFocusMode
+import com.budiyev.android.codescanner.CodeScanner
+import com.budiyev.android.codescanner.CodeScannerView
+import com.budiyev.android.codescanner.DecodeCallback
+import com.budiyev.android.codescanner.ErrorCallback
+import com.budiyev.android.codescanner.ScanMode
+import com.mytaptrack.R
+import com.mytaptrack.models.SystemConfig
+import com.mytaptrack.models.TrackingTargets
+import com.mytaptrack.models.apis.ApiClient
+import org.json.JSONObject
+
+class ConfigQRCodeScanner : Fragment() {
+    private val TAG = "QRCodeScanner"
+    private lateinit var codeScanner: CodeScanner
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        val root = inflater.inflate(R.layout.fragment_q_r_code_scanner, container, false)
+        val scannerView = root.findViewById<CodeScannerView>(R.id.scanner_view)
+        codeScanner = CodeScanner(requireContext(), scannerView)
+        val targets = TrackingTargets.instance()
+
+        // Scanner configuration
+        codeScanner.camera = CodeScanner.CAMERA_BACK
+        codeScanner.formats = CodeScanner.ALL_FORMATS
+        codeScanner.autoFocusMode = AutoFocusMode.SAFE
+        codeScanner.scanMode = ScanMode.SINGLE
+        codeScanner.isAutoFocusEnabled = true
+        codeScanner.isFlashEnabled = false
+
+        codeScanner.decodeCallback = DecodeCallback { result ->
+            requireActivity().runOnUiThread {
+                try {
+                    val decodedText = result.text
+                    
+                    // Try to parse as JSON first
+                    try {
+                        val jsonConfig = JSONObject(decodedText)
+                        if (jsonConfig.has("api")) {
+                            // This appears to be a configuration QR code
+                            val sysConfig = SystemConfig.instance()
+                            sysConfig.configureAmplify(jsonConfig, requireContext())
+                            sysConfig.save()
+                            Log.i(TAG, "Configuration updated successfully")
+                            findNavController().navigateUp()
+                            return@runOnUiThread
+                        }
+                    } catch (e: Exception) {
+                        // Not a JSON configuration, try as token
+                        Log.d(TAG, "Not a configuration QR code, trying as token")
+                    }
+
+                    // If we get here, try to process as a token
+                    targets.addToken(decodedText) {
+                        requireActivity().runOnUiThread {
+                            codeScanner.stopPreview()
+                            findNavController().navigateUp()
+                        }
+                    }
+                } catch (e: Exception) {
+                    Log.e(TAG, "Error processing QR code: ${e.message}")
+                }
+            }
+        }
+
+        codeScanner.errorCallback = ErrorCallback {
+            requireActivity().runOnUiThread {
+                Log.e(TAG, "Camera initialization error: ${it.message}")
+            }
+        }
+
+        scannerView.setOnClickListener {
+            codeScanner.startPreview()
+        }
+
+        codeScanner.startPreview()
+
+        return root
+    }
+
+    override fun onResume() {
+        super.onResume()
+        codeScanner.startPreview()
+    }
+
+    override fun onPause() {
+        codeScanner.releaseResources()
+        super.onPause()
+    }
+
+    companion object {
+        @JvmStatic
+        fun newInstance() = ConfigQRCodeScanner()
+    }
+}

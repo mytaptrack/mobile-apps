@@ -34,7 +34,6 @@ open class HomePortrait : Fragment(), AdapterView.OnItemSelectedListener {
     protected lateinit var interval: View
     protected lateinit var studentAdapter: ArrayAdapter<String>
     protected var loaded = false
-    private var firstSpinSelection = true
     protected var onReload: () -> Unit = {
         if(loaded) {
             requireActivity().runOnUiThread {

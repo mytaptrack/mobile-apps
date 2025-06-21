@@ -69,9 +69,6 @@ class SettingsBehaviorEditDetails : Fragment() {
                 }
             }
         }
-
-        val tracking = TrackingTargets.instance()
-        val student = tracking.selected
     }
 
     override fun onCreateView(

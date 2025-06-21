@@ -13,8 +13,8 @@ class FileUtils(private val preferences: SharedPreferences) {
             _instance = FileUtils(preferences)
         }
 
-        fun getInstance(): FileUtils? {
-            return _instance
+        fun instance(): FileUtils {
+            return _instance!!
         }
     }
 

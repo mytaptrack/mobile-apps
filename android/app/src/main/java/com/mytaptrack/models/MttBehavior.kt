@@ -38,10 +38,7 @@ class MttBehavior(behavior: TrackedBehavior, token: String, studentName: String,
         }
     override val isIntensity: Boolean
         get() {
-            if(this._behavior.intensity != null) {
-                return true
-            }
-            return false
+            return this._behavior.intensity != null
         }
     override val maxIntensity: Int
         get() { return this._behavior.intensity ?: 0 }

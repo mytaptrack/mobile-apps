@@ -11,10 +11,9 @@ import android.widget.EditText
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
 import com.amplifyframework.auth.AuthProvider
-import com.amplifyframework.auth.options.AuthSignInOptions
 import com.amplifyframework.core.Amplify
-import com.google.firebase.logger.Logger
 import com.mytaptrack.R
+import android.util.Log
 
 /**
  * A simple [Fragment] subclass.
@@ -22,9 +21,9 @@ import com.mytaptrack.R
  * create an instance of this fragment.
  */
 class UserLogin : Fragment() {
+    private val TAG = "UserLogin"
     private lateinit var emailEdit: EditText
     private lateinit var passwordEdit: EditText
-    private var logger = Logger.getLogger("UserLogin")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +46,6 @@ class UserLogin : Fragment() {
         passwordEdit.setOnEditorActionListener { _, actionId, _ ->
             if(actionId == EditorInfo.IME_ACTION_DONE) {
                 authenticate()
-                true
             }
 
             false
@@ -68,7 +66,7 @@ class UserLogin : Fragment() {
                         navController.navigateUp()
                     }
                 }, { err ->
-                    logger.error(err.message!!)
+                    Log.e(TAG, err.message!!)
                 })
             }
         }

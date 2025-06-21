@@ -20,6 +20,8 @@ import android.widget.Spinner
 import android.widget.TextView
 import com.mytaptrack.R
 import com.mytaptrack.models.TrackingTargets
+import androidx.core.view.isVisible
+import androidx.core.view.isGone
 
 class HomeTimer : Fragment() {
     private lateinit var editText: EditText
@@ -61,7 +63,6 @@ class HomeTimer : Fragment() {
                 val imm = context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager?
                 imm!!.hideSoftInputFromWindow(editText.windowToken, 0)
                 targets.intervalDuration = editText.text.toString()
-                true
             }
             false
         }
@@ -207,10 +208,10 @@ class HomeTimer : Fragment() {
 
     fun checkVisibility() {
         val targets = TrackingTargets.instance()
-        if(!targets.intervalPrompt && settingsView.visibility == View.VISIBLE) {
+        if(!targets.intervalPrompt && settingsView.isVisible) {
             settingsView.visibility = View.GONE
         }
-        if(targets.intervalPrompt && settingsView.visibility == View.GONE) {
+        if(targets.intervalPrompt && settingsView.isGone) {
             settingsView.visibility = View.VISIBLE
         }
 

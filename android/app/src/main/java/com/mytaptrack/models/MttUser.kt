@@ -14,9 +14,6 @@ import com.mytaptrack.models.graphql.QLUser
 import com.mytaptrack.models.graphql.QLUserMajorFeatures
 
 class MttUser {
-    companion object {
-        var amplifyLoaded = false
-    }
     val TAG = "MttUser"
 
     private var _signedIn = false
@@ -76,12 +73,9 @@ class MttUser {
         get() { return userData?.id ?: "" }
         set(value) {  }
 
-    fun load(context: Context) {
-        if(!amplifyLoaded) {
-            Amplify.addPlugin(AWSCognitoAuthPlugin())
-            Amplify.addPlugin(AWSApiPlugin())
-            Amplify.configure(context)
-            amplifyLoaded = true
+    fun load() {
+        if(!SystemConfig.instance().validConfig) {
+            return
         }
 
         Amplify.Hub.subscribe(HubChannel.AUTH) {

@@ -1,8 +1,6 @@
 package com.mytaptrack.models
 
 import android.app.Activity
-import android.content.Context
-import android.os.Build
 import android.util.Log
 import com.mytaptrack.models.apis.ApiClient
 import com.mytaptrack.models.apis.DataSendManager
@@ -21,10 +19,13 @@ class TrackingTargets private constructor() {
         private const val OFFLINE_DATA_KEY = "offlineData"
         private const val OFFLINE_USER_DATA_KEY = "offlineUserData"
         private const val TAG = "TrackingTargets"
-        private val instanceObj = TrackingTargets()
+        private var _instanceObj: TrackingTargets? = null
         fun instance(): TrackingTargets
         {
-            return instanceObj
+            if (_instanceObj == null) {
+                _instanceObj = TrackingTargets()
+            }
+            return _instanceObj!!
         }
     }
 
@@ -49,13 +50,12 @@ class TrackingTargets private constructor() {
     var onStudentsLoaded: ArrayList<() -> Unit> = arrayListOf()
 
     var compact = false
-    var context: Context? = null
 
     val user: MttUser
         get() {
             if(_user == null) {
                 _user = MttUser()
-                _user!!.load(this.context!!)
+                _user!!.load()
             }
             return _user!!
         }
@@ -78,21 +78,21 @@ class TrackingTargets private constructor() {
         set(newValue) {
             _intervalPrompt = newValue
             Log.i("TrackingTargets","Setting interval prompt in storage")
-            FileUtils.getInstance()!!.writeData("intervalPrompt", newValue)
+            FileUtils.instance().writeData("intervalPrompt", newValue)
         }
 
     var intervalSound: Boolean
         get() { return _intervalSound }
         set(newValue) {
             _intervalSound = newValue
-            FileUtils.getInstance()!!.writeData("intervalSound", newValue)
+            FileUtils.instance().writeData("intervalSound", newValue)
         }
 
     var intervalVibrate: Boolean
         get() { return _intervalVibrate }
         set(newValue) {
             _intervalVibrate = newValue
-            FileUtils.getInstance()!!.writeData("intervalVibrate", newValue)
+            FileUtils.instance().writeData("intervalVibrate", newValue)
         }
 
     var intervalStartTime: Long?
@@ -100,9 +100,9 @@ class TrackingTargets private constructor() {
         set(newValue) {
             _intervalStartTime = newValue
             if(newValue != null) {
-                FileUtils.getInstance()!!.writeData("intervalStartTime", newValue.toString())
+                FileUtils.instance().writeData("intervalStartTime", newValue.toString())
             } else {
-                FileUtils.getInstance()!!.writeData("intervalStartTime", "")
+                FileUtils.instance().writeData("intervalStartTime", "")
             }
         }
 
@@ -111,7 +111,7 @@ class TrackingTargets private constructor() {
         get() { return _realtimeTracking }
         set(newValue) {
             _realtimeTracking = newValue
-            FileUtils.getInstance()!!.writeData("realtimeTracking", if(newValue) "true" else "false")
+            FileUtils.instance().writeData("realtimeTracking", if(newValue) "true" else "false")
         }
 
     private var _intervalDuration: String? = ""
@@ -119,7 +119,7 @@ class TrackingTargets private constructor() {
         get() { return _intervalDuration!! }
         set(newValue) {
             _intervalDuration = newValue
-            FileUtils.getInstance()!!.writeData("intervalDuration", newValue)
+            FileUtils.instance().writeData("intervalDuration", newValue)
         }
 
     private var _intervalDurationType: String? = ""
@@ -127,7 +127,7 @@ class TrackingTargets private constructor() {
         get() { return _intervalDurationType!! }
         set(newValue) {
             _intervalDurationType = newValue
-            FileUtils.getInstance()!!.writeData("intervalDurationType", newValue)
+            FileUtils.instance().writeData("intervalDurationType", newValue)
         }
 
     private var _sentEvents: List<SentMessage> = listOf()
@@ -226,7 +226,7 @@ class TrackingTargets private constructor() {
         }
     }
 
-    fun getQLData(): Array<QLStudentSummary> {
+    private fun getQLData(): Array<QLStudentSummary> {
         if(!user.signedIn) {
             return arrayOf()
         }
@@ -244,9 +244,9 @@ class TrackingTargets private constructor() {
             }
         } while (hasError && retries++ < 3)
 
-        val userSettings = FileUtils.getInstance()
+        val userSettings = FileUtils.instance()
         if(hasError) {
-            val offlineData = userSettings?.string(OFFLINE_USER_DATA_KEY)
+            val offlineData = userSettings.string(OFFLINE_USER_DATA_KEY)
             if(offlineData != null && offlineData != "") {
                 try {
                     retval = Json.decodeFromString(offlineData)
@@ -256,14 +256,14 @@ class TrackingTargets private constructor() {
             }
         } else {
             val serialData = Json.encodeToString(retval)
-            userSettings?.writeData(OFFLINE_USER_DATA_KEY, serialData)
+            userSettings.writeData(OFFLINE_USER_DATA_KEY, serialData)
         }
 
         return retval
     }
-    fun getApiData(): Array<TrackedTarget> {
+    private fun getApiData(): Array<TrackedTarget> {
         val api = ApiClient.instance()
-        var hasError = false
+        var hasError: Boolean
         var retries = 0
         var retval: Array<TrackedTarget> = arrayOf()
         do {
@@ -280,17 +280,18 @@ class TrackingTargets private constructor() {
             }
         } while (hasError && retries++ < 3)
 
-        val userSettings = FileUtils.getInstance()
+        val userSettings = FileUtils.instance()
         if(hasError) {
-            val offlineData = userSettings?.string(OFFLINE_DATA_KEY)
+            val offlineData = userSettings.string(OFFLINE_DATA_KEY)
             if(offlineData != null && offlineData != "") {
                 try {
                     retval = Json.decodeFromString(offlineData)
                 } catch (err: Exception) {
+                    // Do Nothing
                 }
             }
         } else {
-            userSettings?.writeData(OFFLINE_DATA_KEY, Json.encodeToString(retval))
+            userSettings.writeData(OFFLINE_DATA_KEY, Json.encodeToString(retval))
         }
 
         return retval
@@ -318,36 +319,32 @@ class TrackingTargets private constructor() {
         }
 
         val itemData: ArrayList<String> = arrayListOf()
-        val userSettings = FileUtils.getInstance()
+        val userSettings = FileUtils.instance()
 
-        if(userSettings != null) {
-            _intervalPrompt = userSettings.bool("intervalPrompt")
-            Log.i("TrackingTargets", "Interval prompt $_intervalPrompt")
-            _intervalSound = userSettings.bool("intervalSound")
-            _intervalVibrate = userSettings.bool("intervalVibrate")
+        _intervalPrompt = userSettings.bool("intervalPrompt")
+        Log.i("TrackingTargets", "Interval prompt $_intervalPrompt")
+        _intervalSound = userSettings.bool("intervalSound")
+        _intervalVibrate = userSettings.bool("intervalVibrate")
 
-            val startTime = userSettings.string("intervalStartTime")
-            if(startTime == "" || startTime == null) {
-                _intervalStartTime = null
-            } else {
-                _intervalStartTime = startTime.toLong()
-            }
-
-            _intervalDuration = userSettings.string("intervalDuration")
-            if(_intervalDuration == null) {
-                _intervalDuration = ""
-            }
-            _intervalDurationType = userSettings.string("intervalDurationType")
-            if(_intervalDurationType == null) {
-                _intervalDurationType = ""
-            }
-
-            val rtStr = userSettings.string("realtimeTracking") ?: ""
-            _realtimeTracking = rtStr == "true" || rtStr == ""
-
+        val startTime = userSettings.string("intervalStartTime")
+        _intervalStartTime = if(startTime == "" || startTime == null) {
+            null
         } else {
-            newData = arrayListOf()
+            startTime.toLong()
         }
+
+        _intervalDuration = userSettings.string("intervalDuration")
+        if(_intervalDuration == null) {
+            _intervalDuration = ""
+        }
+        _intervalDurationType = userSettings.string("intervalDurationType")
+        if(_intervalDurationType == null) {
+            _intervalDurationType = ""
+        }
+
+        val rtStr = userSettings.string("realtimeTracking") ?: ""
+        _realtimeTracking = rtStr == "true" || rtStr == ""
+
 
         Log.i(TAG,"Stored Data ${itemData.count()}")
         var resort = false
@@ -595,7 +592,7 @@ class TrackingTargets private constructor() {
 
     private fun save() {
         val tokens: Array<String> = _data.map { it.token }.toTypedArray()
-        FileUtils.getInstance()!!.writeData("tracking-targets", Json.encodeToString(tokens))
+        FileUtils.instance().writeData("tracking-targets", Json.encodeToString(tokens))
         Log.i("TrackingTargets","Tokens saved $tokens")
     }
 

@@ -13,16 +13,18 @@ import androidx.navigation.NavController
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
-import androidx.transition.Visibility
 import com.mytaptrack.R
 import com.mytaptrack.models.IMttTarget
 import com.mytaptrack.models.TrackingTargets
+import androidx.core.view.isVisible
 
 class StudentSettingsList(private val activity: Activity, private val nav: NavController) : ListAdapter<IMttTarget, StudentSettingsList.StudentViewHolder>(StudentSettingsListDiffCallback) {
+    companion object {
+        private const val TAG = "StudentList"
+    }
     /* ViewHolder for Flower, takes in the inflated view and the onClick behavior. */
     class StudentViewHolder(itemView: View, private val activity: Activity, private val nav: NavController) :
         RecyclerView.ViewHolder(itemView) {
-        private val TAG = "StudentList"
         private val studentTextView: TextView = itemView.findViewById(R.id.studentName)
         private val deleteStudent: ImageView = itemView.findViewById(R.id.studentDelete)
         private val deleteInProgress: ProgressBar = itemView.findViewById(R.id.deleteInProgress)
@@ -48,7 +50,7 @@ class StudentSettingsList(private val activity: Activity, private val nav: NavCo
             }
             studentTextView.setOnClickListener {
                 Log.i(TAG, "Student text clicked")
-                if(editStudent.visibility == View.VISIBLE) {
+                if(editStudent.isVisible) {
                     Log.i(TAG, "Editing student")
                     nav.navigate(R.id.action_navigation_settings_to_settingsStudent, bundleOf("studentId" to currentStudent?.token))
                 }

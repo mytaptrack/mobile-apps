@@ -1,13 +1,12 @@
 package com.mytaptrack.models
 
 import android.util.Log
-import com.mytaptrack.models.apis.ApiClient
 import com.mytaptrack.models.apis.DataSendManager
 import com.mytaptrack.models.apis.IMessageQueueItem
-import com.mytaptrack.models.types.ApiTrackRequestBody
 import java.text.DateFormat
 import java.text.SimpleDateFormat
 import java.util.*
+import java.util.Calendar
 
 class SentMessage(date: String, behavior: String, item: IMessageQueueItem, private val removed: (message: SentMessage) -> Unit) {
     private var _date: Date
@@ -41,9 +40,13 @@ class SentMessage(date: String, behavior: String, item: IMessageQueueItem, priva
         }
 
         if(parsedDate == null) {
-            this._date = Date(1970, 0, 0);
+            val calendar = Calendar.getInstance()
+            calendar.set(Calendar.YEAR, 1970)
+            calendar.set(Calendar.MONTH, 1)
+            calendar.set(Calendar.DATE, 1)
+            this._date = calendar.time
         } else {
-            this._date = parsedDate!!
+            this._date = parsedDate
         }
 
         val df: DateFormat = SimpleDateFormat("MM/DD/yyyy hh:mm:ss a", Locale.US)

@@ -2,9 +2,7 @@ package com.mytaptrack
 
 import android.Manifest
 import android.annotation.SuppressLint
-import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
@@ -22,12 +20,10 @@ import com.google.firebase.messaging.FirebaseMessaging
 import com.mytaptrack.databinding.ActivityMainBinding
 import com.mytaptrack.models.apis.ApiClient
 import com.mytaptrack.models.FileUtils
-import com.mytaptrack.models.MttUser
-import com.mytaptrack.models.apis.QLClient
+import com.mytaptrack.models.SystemConfig
 import com.mytaptrack.models.TrackingTargets
 import com.mytaptrack.models.apis.DataSendManager
-import kotlin.math.sqrt
-
+import com.mytaptrack.models.apis.QLClient
 
 class MainActivity : AppCompatActivity() {
 
@@ -40,6 +36,9 @@ class MainActivity : AppCompatActivity() {
 
         val userPreferences = getSharedPreferences("UserInfo", 0)
         FileUtils.create(userPreferences)
+        val config = SystemConfig.instance()
+        config.loadConfig(applicationContext)
+
         val apiClient = ApiClient.instance()
         apiClient.deviceId = Settings.Secure.getString(contentResolver, Settings.Secure.ANDROID_ID)
         apiClient.deviceName = "No Name"
@@ -48,12 +47,6 @@ class MainActivity : AppCompatActivity() {
 
         val qlClient = QLClient.getInstance()
         qlClient.context = applicationContext
-
-        val targets = TrackingTargets.instance()
-        targets.context = applicationContext
-
-        // Initialize user by fetching it
-        val user = targets.user
 
         Log.i(TAG, "DeviceId: ${apiClient.deviceId}")
 
@@ -93,14 +86,7 @@ class MainActivity : AppCompatActivity() {
 
         val metrics = applicationContext.resources.displayMetrics!!
 
-        val yInches = metrics.heightPixels / metrics.ydpi
         val xInches = metrics.widthPixels / metrics.xdpi
-        val diagonalInches = sqrt((xInches * xInches + yInches * yInches).toDouble())
-        if (diagonalInches >= 6.5) {
-            // 6.5inch device or bigger
-        } else {
-//            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        }
         if(xInches <= 2) {
             TrackingTargets.instance().compact = true
         }
@@ -112,9 +98,7 @@ class MainActivity : AppCompatActivity() {
         setupActionBarWithNavController(navController, appBarConfiguration)
         navView.setupWithNavController(navController)
 
-        if (isCameraPermissionGranted()) {
-            // startCamera
-        } else {
+        if (!isCameraPermissionGranted()) {
             ActivityCompat.requestPermissions(
                 this,
                 arrayOf(Manifest.permission.CAMERA),
@@ -122,6 +106,11 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // Check if configuration exists and camera permission is granted
+        if (!SystemConfig.instance().validConfig) {
+            // Navigate to QR scanner if no valid configuration
+            navController.navigate(R.id.navigation_qr_scanner)
+        }
     }
 
     override fun onSupportNavigateUp(): Boolean {
@@ -135,9 +124,10 @@ class MainActivity : AppCompatActivity() {
     ) {
         if (requestCode == PERMISSION_CAMERA_REQUEST) {
             if (isCameraPermissionGranted()) {
-                // start camera
+                // Check configuration again and navigate to QR scanner if needed
             } else {
                 Log.e(TAG, "no camera permission")
+                // TODO: Show error message to user about needing camera permission
             }
         }
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)

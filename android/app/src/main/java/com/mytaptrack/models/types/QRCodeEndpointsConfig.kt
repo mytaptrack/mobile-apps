@@ -6,12 +6,12 @@ import kotlinx.serialization.Serializable
 class QRCodeEndpointsConfig {
     var http: String = ""
     var key: String = ""
-    var graphql: String = ""
+    var authConfig: String = ""
 
     constructor() {}
-    constructor(http: String, key: String, graphql: String) {
+    constructor(http: String, key: String, authConfig: String) {
         this.http = http
         this.key = key
-        this.graphql = graphql
+        this.authConfig = authConfig
     }
 }

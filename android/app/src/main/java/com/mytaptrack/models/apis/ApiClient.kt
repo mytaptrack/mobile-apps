@@ -10,8 +10,8 @@ import java.text.SimpleDateFormat
 import java.util.*
 import kotlinx.serialization.*
 import kotlinx.serialization.json.Json
-import com.mytaptrack.models.FileUtils
-import com.mytaptrack.models.types.QRCodeEndpointsConfig
+import com.mytaptrack.models.SystemConfig
+import org.json.JSONObject
 
 class ApiClient {
     companion object {
@@ -36,9 +36,12 @@ class ApiClient {
     }
 
     private val client: OkHttpClient = OkHttpClient()
-    private var endpoint: String = ""
-    private var endpointV3: String = ""
-    private var apiKey: String = ""
+    private val endpoint: String
+        get() { return SystemConfig.instance().endpoint }
+    private val endpointV3: String
+        get() { return SystemConfig.instance().endpointV3 }
+    private val apiKey: String
+        get() { return SystemConfig.instance().apiKey }
 
     var token: String
     private var _deviceId: String
@@ -60,16 +63,24 @@ class ApiClient {
         // local time zone. Set timeZone to UTC to get UTC time.
     }
 
-    fun loadConfig() {
-        val endpointString = FileUtils.getInstance()!!.string("QRCodeEndpoints")!!
-        if(endpointString != "") {
-            val config: QRCodeEndpointsConfig = Json.decodeFromString(endpointString)
-            endpoint = config.http + "/app"
-            endpointV3 = config.http + "/v3/app"
-            apiKey = config.key
+    fun getServerConfig(): JSONObject? {
+        val request = Request.Builder()
+            .url("$endpoint/auth/config")
+            .header("x-api-key", apiKey)
+            .get()
+            .build()
+
+        try {
+            val response = client.newCall(request).execute()
+            val body = response.body.string()
+            Log.i(TAG, "Auth Config: $body")
+            val retval = JSONObject(body)
+            return retval
+        } catch (error: Error) {
+            Log.e(TAG, "Error getting auth: $error")
+            return null
         }
     }
-
     fun getDefinition(tokens: Array<String>): AppRetrievePostResponse? {
         Log.i("ApiClient", "Getting definitions from tokens")
 

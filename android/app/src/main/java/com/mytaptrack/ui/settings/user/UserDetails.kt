@@ -8,11 +8,9 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
-import android.widget.TextView
 import androidx.navigation.fragment.findNavController
 import com.mytaptrack.R
 import com.mytaptrack.models.TrackingTargets
-import org.w3c.dom.Text
 
 class UserDetails : Fragment() {
     lateinit var userLoginDetails: LinearLayout
@@ -25,7 +23,6 @@ class UserDetails : Fragment() {
     lateinit var targets: TrackingTargets
     lateinit var appInfo: LinearLayout
     lateinit var appInfoName: EditText
-    lateinit var qrNone: TextView
 
     private var loaded = false
     private var userDataLoaded = false
@@ -87,7 +84,7 @@ class UserDetails : Fragment() {
             userLoginDetails.visibility = View.VISIBLE
             login.visibility = View.GONE
 
-            email.setText(targets.user.email!!)
+            email.setText(targets.user.email)
             displayName.setText(targets.user.name)
             firstName.setText(targets.user.firstName)
             lastName.setText(targets.user.lastName)
@@ -109,8 +106,6 @@ class UserDetails : Fragment() {
          * Use this factory method to create a new instance of
          * this fragment using the provided parameters.
          *
-         * @param param1 Parameter 1.
-         * @param param2 Parameter 2.
          * @return A new instance of fragment UserDetails.
          */
         // TODO: Rename and change types and number of parameters

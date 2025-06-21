@@ -15,10 +15,10 @@ fun generateRandomString(length: Int, charPool: List<Char>): String {
         .joinToString("") // Join the characters to form the string
 }
 fun getEncryptionSeed(): String {
-    var retval: String = FileUtils.getInstance()!!.string("encryption")!!
+    var retval: String = FileUtils.instance().string("encryption")!!
     if(retval == "") {
         retval = generateRandomString(15, alphanumericCharPool)
-        FileUtils.getInstance()!!.writeData("encryption", retval)
+        FileUtils.instance().writeData("encryption", retval)
     }
 
     return retval
