@@ -1,5 +1,6 @@
 package com.mytaptrack.ui.settings
 
+import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -16,8 +17,8 @@ import com.budiyev.android.codescanner.ScanMode
 import com.mytaptrack.R
 import com.mytaptrack.models.SystemConfig
 import com.mytaptrack.models.TrackingTargets
+import androidx.core.net.toUri
 import com.mytaptrack.models.apis.ApiClient
-import org.json.JSONObject
 
 class ConfigQRCodeScanner : Fragment() {
     private val TAG = "QRCodeScanner"
@@ -51,14 +52,26 @@ class ConfigQRCodeScanner : Fragment() {
                     
                     // Try to parse as JSON first
                     try {
-                        val jsonConfig = JSONObject(decodedText)
-                        if (jsonConfig.has("api")) {
+                        val sysConfig = SystemConfig.instance()
+                        sysConfig.setConfig(decodedText)
+
+                        if (sysConfig.validConfig) {
                             // This appears to be a configuration QR code
-                            val sysConfig = SystemConfig.instance()
-                            sysConfig.configureAmplify(jsonConfig, requireContext())
-                            sysConfig.save()
-                            Log.i(TAG, "Configuration updated successfully")
-                            findNavController().navigateUp()
+                            Thread {
+                                try {
+                                    val serverConfig = ApiClient.instance().getServerConfig()
+                                    if (serverConfig != null) {
+                                        sysConfig.configureAmplify(serverConfig, requireContext())
+                                        sysConfig.save()
+                                        requireActivity().runOnUiThread {
+                                            Log.i(TAG, "Configuration updated successfully")
+                                            findNavController().navigate(R.id.navigation_home)
+                                        }
+                                    }
+                                } catch (e: Exception) {
+                                    Log.e(TAG, "Error while connecting to server", e)
+                                }
+                            }.start()
                             return@runOnUiThread
                         }
                     } catch (e: Exception) {

@@ -28,6 +28,7 @@ class SystemConfig {
     var apiKey: String = ""
     private var _authConfig: String = ""
     private var _http: String = ""
+    private var _pluginsAdded: Boolean = false
 
     val validConfig: Boolean
         get() = endpoint != ""
@@ -46,8 +47,10 @@ class SystemConfig {
     }
 
     fun configureAmplify(config: JSONObject, context: Context) {
-        Amplify.addPlugin(AWSCognitoAuthPlugin())
-        Amplify.addPlugin(AWSApiPlugin())
+        if(!_pluginsAdded) {
+            Amplify.addPlugin(AWSCognitoAuthPlugin())
+            Amplify.addPlugin(AWSApiPlugin())
+        }
 
         Amplify.configure(AmplifyConfiguration.fromJson(config), context)
         _authConfig = config.toString()
@@ -58,8 +61,8 @@ class SystemConfig {
         val http = url.getQueryParameter("http")
         val key = url.getQueryParameter("key")
         if(http != null && key != null) {
-            endpoint = "$http/app"
-            endpointV3 = "$http/v3/app"
+            endpoint = "${http}app"
+            endpointV3 = "${http}v3/app"
             apiKey = key
             return true
         }

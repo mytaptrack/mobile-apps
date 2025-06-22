@@ -84,4 +84,6 @@
     <string name="abc">abc</string>
     <string name="placeholder">This is text</string>
     <string name="student_name_placeholder">Student name</string>
+
+    <string name="no_students_title">No Students Found</string>
 </resources>

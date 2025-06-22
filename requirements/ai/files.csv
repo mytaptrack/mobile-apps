@@ -295,3 +295,5 @@
 "./requirements/2025-06-19-app-types.md"
 "./requirements/2025-06-19-endpoints.md"
 "./requirements/2025-06-19-app-configuration.md"
+"./android/app/src/main/java/com/mytaptrack/models/SystemConfig.kt"
+"./android/app/src/main/java/com/mytaptrack/ui/settings/ConfigQRCodeScanner.kt"

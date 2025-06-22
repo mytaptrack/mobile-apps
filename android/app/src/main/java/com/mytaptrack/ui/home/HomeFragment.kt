@@ -8,6 +8,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentContainerView
 import com.mytaptrack.R
+import com.mytaptrack.models.TrackingTargets
 
 /**
  * A simple [Fragment] subclass.
@@ -33,6 +34,10 @@ class HomeFragment : Fragment() {
         } else {
             landscape.visibility = View.GONE
             portrait.visibility = View.VISIBLE
+        }
+
+        if (TrackingTargets.instance().items.size == 0) {
+
         }
 
         return root
