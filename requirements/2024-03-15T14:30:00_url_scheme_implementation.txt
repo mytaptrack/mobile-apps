@@ -1,0 +1,16 @@
+Implement mytaptrack URL schemes:
+
+1. config path:
+   - URL: mytaptrack://config?http=[URL]&api_key=[KEY]
+   - Behavior: Use SystemConfig.setConfig with full URL
+   - Extract http and api_key parameters
+
+2. student path:
+   - URL: mytaptrack://student?token=[TOKEN]
+   - Behavior: Call TrackingTargets.addToken(token)
+   - Extract token parameter
+
+Validation requirements:
+- URL parameters must be properly URL-encoded
+- Handle missing parameters gracefully
+- Maintain existing URL handlers

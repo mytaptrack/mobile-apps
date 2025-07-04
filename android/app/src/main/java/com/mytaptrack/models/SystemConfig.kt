@@ -26,6 +26,7 @@ class SystemConfig {
     var endpoint: String = ""
     var endpointV3: String = ""
     var apiKey: String = ""
+    var graphqlEndpoint: String = ""
     private var _authConfig: String = ""
     private var _http: String = ""
     private var _pluginsAdded: Boolean = false
@@ -41,6 +42,7 @@ class SystemConfig {
             endpointV3 = config.http + "/v3/app"
             _http = config.http
             apiKey = config.key
+            graphqlEndpoint = config.graphql
             _authConfig = config.authConfig
             this.configureAmplify(JSONObject(config.authConfig), context)
         }
@@ -50,26 +52,43 @@ class SystemConfig {
         if(!_pluginsAdded) {
             Amplify.addPlugin(AWSCognitoAuthPlugin())
             Amplify.addPlugin(AWSApiPlugin())
+            _pluginsAdded = true
         }
 
-        Amplify.configure(AmplifyConfiguration.fromJson(config), context)
-        _authConfig = config.toString()
+        if(_authConfig == "") {
+            Amplify.configure(AmplifyConfiguration.fromJson(config), context)
+            _authConfig = config.toString()
+        }
     }
 
     fun setConfig(urlString: String): Boolean {
-        val url = urlString.toUri()
-        val http = url.getQueryParameter("http")
-        val key = url.getQueryParameter("key")
-        if(http != null && key != null) {
-            endpoint = "${http}app"
-            endpointV3 = "${http}v3/app"
+        try {
+            val url = urlString.toUri()
+            val http = url.getQueryParameter("http")
+            val key = url.getQueryParameter("key")
+            val graphql = url.getQueryParameter("graphql")
+            
+            if (http.isNullOrEmpty() || key.isNullOrEmpty()) {
+                return false
+            }
+
+            // Ensure http parameter ends with trailing slash
+            val normalizedHttp = http.let {
+                if (!it.endsWith("/")) "$it/" else it
+            }
+
+            endpoint = "${normalizedHttp}app"
+            endpointV3 = "${normalizedHttp}v3/app"
+            _http = normalizedHttp
             apiKey = key
+            graphqlEndpoint = graphql ?: ""
             return true
+        } catch (e: Exception) {
+            return false
         }
-        return false
     }
 
     fun save() {
-        FileUtils.instance().writeData("Endpoints", Json.encodeToString(QRCodeEndpointsConfig(_http, apiKey, _authConfig)))
+        FileUtils.instance().writeData("Endpoints", Json.encodeToString(QRCodeEndpointsConfig(_http, apiKey, _authConfig, graphqlEndpoint)))
     }
 }

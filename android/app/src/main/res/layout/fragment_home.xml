@@ -20,4 +20,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         tools:layout="@layout/fragment_home_landscape"/>
+
+    <androidx.fragment.app.FragmentContainerView
+        class="com.mytaptrack.ui.home.HomeNoStudents"
+        android:id="@+id/noStudentsView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        tools:layout="@layout/fragment_home_no_students" />
 </LinearLayout>

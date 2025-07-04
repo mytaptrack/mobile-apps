@@ -297,3 +297,7 @@
 "./requirements/2025-06-19-app-configuration.md"
 "./android/app/src/main/java/com/mytaptrack/models/SystemConfig.kt"
 "./android/app/src/main/java/com/mytaptrack/ui/settings/ConfigQRCodeScanner.kt"
+"./requirements/ai/url_handling_qr_android.md"
+"./requirements/2024-03-15T14:30:00_url_scheme_implementation.txt"
+"./android/app/src/main/java/com/mytaptrack/ui/home/HomeNoStudents.kt"
+"./android/app/src/main/res/layout/fragment_home_no_students.xml"

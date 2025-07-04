@@ -10,6 +10,7 @@
     <string name="students">Students</string>
     <string name="scan_qr">Scan QrCode</string>
     <string name="config_scan_qr">Scan Config QrCode</string>
+    <string name="scan_student_qr">Scan Student QR Code</string>
     <string name="reload_students">Reload Data</string>
     <string name="antecedents">Antecedents</string>
     <string name="student_list_description">The list of students</string>
@@ -39,8 +40,10 @@
         <item>min</item>
     </string-array>
     <string name="interval">Interval: </string>
-    <string name="no_students_text">No students have been loaded. Please go to the settings tab in the navigation bar and scan a QR Code generated from mytaptrack.com</string>
+    <string name="no_students_text">No students have been loaded. Scan a student QR code to get started or reload data if you have an internet connection.</string>
     <string name="offline_text">No students have been loaded or the application is offline with no saved data</string>
+    <string name="offline_message">The application is offline. Data may not be up to date.</string>
+    <string name="retry">Retry</string>
     <string name="pending_messages">Pending messages </string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>

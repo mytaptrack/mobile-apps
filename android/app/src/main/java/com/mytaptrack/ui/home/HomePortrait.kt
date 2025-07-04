@@ -14,6 +14,7 @@ import android.widget.Spinner
 import android.widget.TextView
 import androidx.cardview.widget.CardView
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.mytaptrack.R
 import com.mytaptrack.databinding.FragmentHomePortraitBinding
 import com.mytaptrack.models.TrackingTargets
@@ -122,10 +123,31 @@ open class HomePortrait : Fragment(), AdapterView.OnItemSelectedListener {
         noStudents = binding.noStudentsLoaded
         noStudents.visibility = View.GONE
 
-        realtimeTracking = (childFragmentManager.findFragmentById(R.id.behavior_list)) as RealTimeTracking
+        // Set up the scan student QR button
+        val scanStudentQRButton = root.findViewById<Button>(R.id.scan_student_qr_button)
+        scanStudentQRButton?.setOnClickListener {
+            findNavController().navigate(R.id.action_navigation_home_to_QRCodeScanner)
+        }
 
         loaded = true
 
+        return root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        
+        // Access child fragments after view is created to avoid the IllegalArgumentException
+        realtimeTracking = (childFragmentManager.findFragmentById(R.id.behavior_list)) as RealTimeTracking
+        
+        // Programmatically add the HomeTimer fragment to avoid the class attribute issue
+//        val homeTimerFragment = HomeTimer.newInstance()
+//        childFragmentManager.beginTransaction()
+//            .replace(R.id.interval_tracking, homeTimerFragment)
+//            .commitNow()
+        
+        val targets = TrackingTargets.instance()
+        
         if(targets.selected == null) {
             realtimeTracking.reloadBehaviors()
         }
@@ -135,8 +157,6 @@ open class HomePortrait : Fragment(), AdapterView.OnItemSelectedListener {
             this.loadStudents()
             realtimeTracking.reloadBehaviors()
         }
-
-        return root
     }
 
     protected fun loadStudents() {

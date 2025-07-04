@@ -2,10 +2,13 @@ package com.mytaptrack
 
 import android.Manifest
 import android.annotation.SuppressLint
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Bundle
 import android.provider.Settings
 import android.util.Log
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
@@ -106,11 +109,88 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // Handle deep link if present
+        handleIntent(intent)
+
         // Check if configuration exists and camera permission is granted
         if (!SystemConfig.instance().validConfig) {
             // Navigate to QR scanner if no valid configuration
-            navController.navigate(R.id.navigation_qr_scanner)
+            navController.navigate(R.id.ConfigQRCodeScanner)
         }
+    }
+
+//    override fun onNewIntent(intent: Intent?) {
+//        super.onNewIntent(intent)
+//        handleIntent(intent)
+//    }
+
+    private fun handleIntent(intent: Intent?) {
+        if (intent?.action == Intent.ACTION_VIEW) {
+            val uri = intent.data
+            if (uri != null) {
+                when (uri.host) {
+                    "config" -> handleConfigUrl(uri)
+                    "student" -> handleStudentUrl(uri)
+                    "settings" -> handleSettingsUrl(uri)
+                }
+            }
+        }
+    }
+
+    private fun handleConfigUrl(uri: Uri) {
+        try {
+
+            if (SystemConfig.instance().setConfig(uri.toString())) {
+                SystemConfig.instance().save()
+                // Navigate to home if config is valid
+                navController.navigate(R.id.navigation_home)
+            } else {
+                showError("Failed to set configuration")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error handling config URL", e)
+            showError("Error processing configuration URL")
+        }
+    }
+
+    private fun handleSettingsUrl(uri: Uri) {
+        try {
+            if (SystemConfig.instance().setConfig(uri.toString())) {
+                SystemConfig.instance().save()
+                // Navigate to settings if config is valid
+                navController.navigate(R.id.navigation_settings)
+            } else {
+                showError("Failed to set configuration")
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error handling settings URL", e)
+            showError("Error processing settings configuration URL")
+        }
+    }
+
+    private fun handleStudentUrl(uri: Uri) {
+        try {
+            val token = uri.getQueryParameter("token")
+            if (token.isNullOrEmpty()) {
+                showError("Invalid student URL: Missing token parameter")
+                return
+            }
+
+            // Add token to tracking targets
+            TrackingTargets.instance().addToken(token) {
+                this.runOnUiThread {
+                    navController.navigate(R.id.navigation_home)
+                }
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error handling student URL", e)
+            showError("Error processing student token")
+        }
+    }
+
+    private fun showError(message: String) {
+        // Show error message to user using Toast
+        Toast.makeText(this, message, Toast.LENGTH_LONG).show()
     }
 
     override fun onSupportNavigateUp(): Boolean {

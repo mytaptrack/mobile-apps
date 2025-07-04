@@ -24,6 +24,12 @@
         <action
             android:id="@+id/action_navigation_home_to_sentItemDetails"
             app:destination="@id/sentItemDetails" />
+        <action
+            android:id="@+id/action_navigation_home_to_QRCodeScanner"
+            app:destination="@id/QRCodeScanner" />
+        <action
+            android:id="@+id/action_navigation_home_to_ConfigQRCodeScanner"
+            app:destination="@id/ConfigQRCodeScanner" />
     </fragment>
 
     <fragment
@@ -155,7 +161,7 @@
         android:label="@string/messages"
         tools:layout="@layout/fragment_messages" />
     <fragment
-        android:id="@+id/navigation_qr_scanner"
+        android:id="@+id/ConfigQRCodeScanner"
         android:name="com.mytaptrack.ui.settings.ConfigQRCodeScanner"
         android:label="@string/config_scan_qr"
         tools:layout="@layout/fragment_q_r_code_scanner" />

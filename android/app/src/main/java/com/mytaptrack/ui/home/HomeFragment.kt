@@ -27,6 +27,7 @@ class HomeFragment : Fragment() {
 
         val landscape = root.findViewById<FragmentContainerView>(R.id.landscapeView)
         val portrait = root.findViewById<FragmentContainerView>(R.id.portraitView)
+        val noStudents = root.findViewById<FragmentContainerView>(R.id.noStudentsView)
 
         if(currentOrientation == Configuration.ORIENTATION_LANDSCAPE) {
             landscape.visibility = View.VISIBLE
@@ -37,7 +38,27 @@ class HomeFragment : Fragment() {
         }
 
         if (TrackingTargets.instance().items.size == 0) {
+            landscape.visibility = View.GONE
+            portrait.visibility = View.GONE
+            noStudents.visibility = View.VISIBLE
+        }
 
+        TrackingTargets.instance().onLoadComplete {
+            requireActivity().runOnUiThread {
+                if(currentOrientation == Configuration.ORIENTATION_LANDSCAPE) {
+                    landscape.visibility = View.VISIBLE
+                    portrait.visibility = View.GONE
+                } else {
+                    landscape.visibility = View.GONE
+                    portrait.visibility = View.VISIBLE
+                }
+
+                if (TrackingTargets.instance().items.size == 0) {
+                    landscape.visibility = View.GONE
+                    portrait.visibility = View.GONE
+                    noStudents.visibility = View.VISIBLE
+                }
+            }
         }
 
         return root

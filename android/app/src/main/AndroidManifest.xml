@@ -37,6 +37,18 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="mytaptrack" android:host="config" />
             </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mytaptrack" android:host="student" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="mytaptrack" android:host="settings" />
+            </intent-filter>
 
             <meta-data
                 android:name="android.app.lib_name"
@@ -52,7 +64,17 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
 
-                <data android:scheme="mytaptrack" />
+                <data android:scheme="mytaptrack"
+                    android:host="settings"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="mytaptrack"
+                    android:host="student"/>
             </intent-filter>
         </activity>
     </application>

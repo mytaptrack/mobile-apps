@@ -124,6 +124,33 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/offline_block"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:orientation="vertical"
+        android:visibility="gone"
+        android:padding="16dp"
+        android:background="@color/titleBackground">
+        
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/offline_message"
+            android:textSize="16sp"
+            android:textColor="@android:color/white"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+        
+        <Button
+            android:id="@+id/offline_reload"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/retry" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/no_students_loaded"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

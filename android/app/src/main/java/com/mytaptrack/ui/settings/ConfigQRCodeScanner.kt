@@ -1,6 +1,5 @@
 package com.mytaptrack.ui.settings
 
-import android.net.Uri
 import android.os.Bundle
 import android.util.Log
 import androidx.fragment.app.Fragment
@@ -21,12 +20,8 @@ import androidx.core.net.toUri
 import com.mytaptrack.models.apis.ApiClient
 
 class ConfigQRCodeScanner : Fragment() {
-    private val TAG = "QRCodeScanner"
-    private lateinit var codeScanner: CodeScanner
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
+    private lateinit var codeScanner: CodeScanner
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,7 +30,6 @@ class ConfigQRCodeScanner : Fragment() {
         val root = inflater.inflate(R.layout.fragment_q_r_code_scanner, container, false)
         val scannerView = root.findViewById<CodeScannerView>(R.id.scanner_view)
         codeScanner = CodeScanner(requireContext(), scannerView)
-        val targets = TrackingTargets.instance()
 
         // Scanner configuration
         codeScanner.camera = CodeScanner.CAMERA_BACK
@@ -48,43 +42,49 @@ class ConfigQRCodeScanner : Fragment() {
         codeScanner.decodeCallback = DecodeCallback { result ->
             requireActivity().runOnUiThread {
                 try {
-                    val decodedText = result.text
+                    val decodedText: String = result.text
                     
                     // Try to parse as JSON first
                     try {
-                        val sysConfig = SystemConfig.instance()
-                        sysConfig.setConfig(decodedText)
+                        if(decodedText.startsWith("mytaptrack://config?")) {
+                            val sysConfig = SystemConfig.instance()
+                            sysConfig.setConfig(decodedText)
 
-                        if (sysConfig.validConfig) {
-                            // This appears to be a configuration QR code
-                            Thread {
-                                try {
-                                    val serverConfig = ApiClient.instance().getServerConfig()
-                                    if (serverConfig != null) {
-                                        sysConfig.configureAmplify(serverConfig, requireContext())
-                                        sysConfig.save()
-                                        requireActivity().runOnUiThread {
-                                            Log.i(TAG, "Configuration updated successfully")
-                                            findNavController().navigate(R.id.navigation_home)
+                            if (sysConfig.validConfig) {
+                                // This appears to be a configuration QR code
+                                Thread {
+                                    try {
+                                        val serverConfig = ApiClient.instance().getServerConfig()
+                                        if (serverConfig != null) {
+                                            sysConfig.configureAmplify(
+                                                serverConfig,
+                                                requireContext()
+                                            )
+                                            sysConfig.save()
+                                            requireActivity().runOnUiThread {
+                                                Log.i(TAG, "Configuration updated successfully")
+                                                findNavController().navigate(R.id.navigation_home)
+                                            }
                                         }
+                                    } catch (e: Exception) {
+                                        Log.e(TAG, "Error while connecting to server", e)
                                     }
-                                } catch (e: Exception) {
-                                    Log.e(TAG, "Error while connecting to server", e)
+                                }.start()
+                            }
+                        } else if(decodedText.startsWith("mytaptrack://student?")) {
+                            val token = decodedText.toUri().getQueryParameter("token")
+                            if(token != null) {
+                                TrackingTargets.instance().addToken(token) {
+                                    requireActivity().runOnUiThread {
+                                        // Navigate back
+                                        findNavController().navigate(R.id.navigation_home)
+                                    }
                                 }
-                            }.start()
-                            return@runOnUiThread
+                            }
                         }
                     } catch (e: Exception) {
                         // Not a JSON configuration, try as token
                         Log.d(TAG, "Not a configuration QR code, trying as token")
-                    }
-
-                    // If we get here, try to process as a token
-                    targets.addToken(decodedText) {
-                        requireActivity().runOnUiThread {
-                            codeScanner.stopPreview()
-                            findNavController().navigateUp()
-                        }
                     }
                 } catch (e: Exception) {
                     Log.e(TAG, "Error processing QR code: ${e.message}")
@@ -118,6 +118,8 @@ class ConfigQRCodeScanner : Fragment() {
     }
 
     companion object {
+        private const val TAG = "QRCodeScanner"
+
         @JvmStatic
         fun newInstance() = ConfigQRCodeScanner()
     }

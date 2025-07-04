@@ -5,26 +5,50 @@
     android:layout_height="match_parent"
     tools:context=".ui.home.tracking.realtime.RealTimeTracking">
     <LinearLayout
-        android:id="@+id/offline_block"
+        android:id="@+id/no_students_block"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
         android:gravity="center">
         <TextView
-            android:id="@+id/offline_text"
+            android:id="@+id/no_students_title"
             android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:textSize="25dp"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textStyle="bold"
             android:textAlignment="center"
-            android:text="@string/offline_text"
-            android:paddingTop="20dp"
-            android:paddingRight="10dp"
-            android:paddingLeft="10dp"/>
+            android:text="@string/no_students_title"
+            android:paddingBottom="16dp"
+            android:paddingRight="20dp"
+            android:paddingLeft="20dp"/>
+        <TextView
+            android:id="@+id/no_students_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="16sp"
+            android:textAlignment="center"
+            android:text="@string/no_students_text"
+            android:paddingBottom="24dp"
+            android:paddingRight="20dp"
+            android:paddingLeft="20dp"/>
+        <Button
+            android:id="@+id/scan_student_qr_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/scan_student_qr"
+            android:drawableLeft="@drawable/ic_baseline_bolt_24"
+            android:drawablePadding="8dp"
+            android:paddingLeft="24dp"
+            android:paddingRight="24dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:layout_marginBottom="16dp"/>
         <Button
             android:id="@+id/offline_reload"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/reload_students"/>
-
+            android:text="@string/reload_students"
+            android:background="@android:color/transparent"
+            android:textColor="@android:color/darker_gray"/>
     </LinearLayout>
 </FrameLayout>
