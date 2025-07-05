@@ -17,16 +17,13 @@ import AVFoundation // Import AVFoundation to use the camera
 var utcDateFormatter = DateFormatter()
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
-    func application(_ application: UIApplication,
-                     open url: URL,
-                     options: [UIApplication.OpenURLOptionsKey : Any] = [:],
-                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
         print("Constructing date format");
         utcDateFormatter.dateStyle = .medium
         utcDateFormatter.timeStyle = .medium
         utcDateFormatter.dateFormat = "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'";
 
-        // The default timeZone on DateFormatter is the device’s
+        // The default timeZone on DateFormatter is the device's
         // local time zone. Set timeZone to UTC to get UTC time.
         utcDateFormatter.timeZone = TimeZone(abbreviation: "UTC")
 
@@ -39,10 +36,17 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         }
         UNUserNotificationCenter.current().delegate = self;
         loadDeviceSettings(token: "")
-        initializeAmplify()
         
         return true
     }
+    
+    func application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
+        // Handle URL opening here
+        print("App opened with URL: \(url)")
+        // Add your URL handling logic here
+        return true
+    }
+    
     func application(
       _ application: UIApplication,
       didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
@@ -152,15 +156,5 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
         center.setBadgeCount(0)
         center.removeAllDeliveredNotifications()
         completionHandler();
-    }
-    
-    func initializeAmplify() {
-        do {
-            try Amplify.add(plugin: AWSCognitoAuthPlugin())
-            try Amplify.add(plugin: AWSAPIPlugin())
-            try Amplify.configure()
-        } catch {
-            assertionFailure("Error initializing Amplify: \(error)")
-        }
     }
 }

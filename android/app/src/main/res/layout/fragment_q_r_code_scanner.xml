@@ -8,11 +8,64 @@
     <LinearLayout
         android:id="@+id/scanQrCodeView"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+        
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Scan mytaptrack® configuration QRCode"
+            android:textSize="20sp"
+            android:textAlignment="center"
+            android:padding="16dp"
+            android:background="@android:color/white"
+            android:textColor="@android:color/black" />
+        
         <com.budiyev.android.codescanner.CodeScannerView
             android:id="@+id/scanner_view"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"/>
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+            
+        <LinearLayout
+            android:id="@+id/error_layout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFEBEE"
+            android:padding="16dp"
+            android:visibility="gone">
+            
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Invalid QR Code"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#D32F2F"
+                android:gravity="center"
+                android:paddingBottom="8dp" />
+                
+            <TextView
+                android:id="@+id/error_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#D32F2F"
+                android:gravity="center"
+                android:paddingBottom="12dp" />
+                
+            <Button
+                android:id="@+id/try_again_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Try Again"
+                android:layout_gravity="center"
+                android:backgroundTint="@android:color/holo_blue_bright"
+                android:textColor="@android:color/white" />
+                
+        </LinearLayout>
+        
     </LinearLayout>
 
 </FrameLayout>

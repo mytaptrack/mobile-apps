@@ -308,6 +308,12 @@ class TrackingTargets: ObservableObject {
     }
 
     public func load(_ reload: Bool? = false) async throws {
+        if (SystemConfig.Instance().isConfigured == false) {
+            self._data = [];
+            self.loaded = true
+            self.notifyListeners();
+            return
+        }
         print("Loading targets");
         let api = ApiClient.Instance();
         var itemData: Array<String>?;
@@ -569,7 +575,14 @@ class TrackingTargets: ObservableObject {
         self.save();
     }
     
-    func addToken(token: String) {
+    func addToken(tokenUrl: String) {
+        let url = URLComponents(string: tokenUrl)!
+        let token = url.queryItems!.first(where: { $0.name == "token" })?.value ?? ""
+        
+        if (token == "") {
+            return
+        }
+
         let response = ApiClient.Instance().getDefinition(tokens: [token]);
         response?.targets.forEach({ item in
             self.add(newItem: item);

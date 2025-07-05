@@ -12,29 +12,8 @@ import Network
 let qrCodeEndpoints = UserDefaults.standard.dictionary(forKey: "QRCodeEndpoints") as? [String: String] ?? [:]
 
 var endpointSet = qrCodeEndpoints["isSet"] == "true"
-var endpoint = "\(qrCodeEndpoints["https"] ?? "")/app";
-var endpointV2 = "\(qrCodeEndpoints["https"] ?? "")/v3/app";
-var apiKey = qrCodeEndpoints["api-key"];
-
-func updateEndpointsFromQRCode(https: String, graphql: String, apiKeyStr: String) {
-    var endpoints = UserDefaults.standard.dictionary(forKey: "QRCodeEndpoints") as? [String: String] ?? [:]
-    endpoints["isSet"] = "true"
-    endpoints["https"] = https
-    endpoints["graphql"] = graphql
-    endpoints["api-key"] = apiKeyStr
-    UserDefaults.standard.setValue(endpoints, forKey: "QRCodeEndpoints")
-    print("Updated Endpoints:")
-    print("HTTPS: \(https)")
-    print("GraphQL: \(graphql)")
-
-    endpointSet = true
-    endpoint = "\(https)/app";
-    endpointV2 = "\(graphql)/v3/app";
-    apiKey = apiKeyStr;
-}
-
 func isEndpointSet() -> Bool {
-    return endpointSet
+    return SystemConfig.Instance().isConfigured
 }
 
 extension Bundle {
@@ -198,6 +177,61 @@ class ApiClient: ObservableObject {
         _monitor.start(queue: DispatchQueue.main)
     }
     
+    func getSystemSettings() -> String? {
+        print("Getting server configurations")
+        
+        if(self.deviceId == "") {
+            self.systemSetupGroup.wait()
+        }
+        
+        let url = URL(string: SystemConfig.Instance().http + "/auth/config")
+        var request = URLRequest(url: url!)
+        request.httpMethod = "GET"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(SystemConfig.Instance().apiKey, forHTTPHeaderField: "x-api-key")
+        
+        var retval: String? = nil
+        let session = URLSession.shared
+        
+        let group = DispatchGroup();
+        group.enter()
+        print("Executing request");
+        let task = session.dataTask(with: request) { (data, response, error) in
+            guard error == nil else {
+                print("Definition caused an error \(String(describing: error?.localizedDescription))")
+                group.leave()
+                return
+            }
+            
+            let response = response as! HTTPURLResponse
+            if(response.statusCode != 200) {
+                print("URL Status not successful \(String(response.statusCode))")
+                group.leave();
+                return
+            }
+            
+            guard let data = data else {
+                print("Definition could not be retrieved")
+                group.leave();
+                return
+            }
+            
+            print("Response obtained")
+            //create json object from data
+            retval = String(decoding: data, as: UTF8.self);
+            print("Response: \(retval!)");
+            
+            group.leave();
+        };
+        
+        print("Waiting for response")
+        task.resume();
+        group.wait();
+        
+        return retval
+    }
+    
     public func getDefinition(tokens: Array<String>) -> AppRetrievePostResponse? {
         print("Getting definitions from tokens")
         
@@ -215,12 +249,12 @@ class ApiClient: ObservableObject {
         print("Body \(String(decoding: body, as: UTF8.self))")
         
         print("Constructing request")
-        let url = URL(string: endpointV2)
+        let url = URL(string: SystemConfig.Instance().http + "/v3/app")
         var request = URLRequest(url: url!)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue(SystemConfig.Instance().apiKey, forHTTPHeaderField: "x-api-key")
         request.httpBody = body
         
         var retval: AppRetrievePostResponse? = nil
@@ -308,12 +342,12 @@ class ApiClient: ObservableObject {
         
         
         let jsonEncoder = JSONEncoder();
-        let url = URL(string: endpoint);
+        let url = URL(string: SystemConfig.Instance().http + "/app");
         var request = URLRequest(url: url!);
         request.httpMethod = "DELETE";
         request.setValue("application/json", forHTTPHeaderField: "Content-Type");
         request.setValue("application/json", forHTTPHeaderField: "Accept");
-        request.setValue(apiKey, forHTTPHeaderField: "x-api-key");
+        request.setValue(SystemConfig.Instance().apiKey, forHTTPHeaderField: "x-api-key");
         request.httpBody = try! jsonEncoder.encode(body);
         
         let session = URLSession.shared
@@ -362,12 +396,12 @@ class ApiClient: ObservableObject {
         let jsonEncoder = JSONEncoder()
         let requestBody = try! jsonEncoder.encode(messageBody)
         
-        let url = URL(string: endpoint)
+        let url = URL(string: SystemConfig.Instance().http + "/app")
         var request = URLRequest(url: url!)
         request.httpMethod = "PUT"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue(SystemConfig.Instance().apiKey, forHTTPHeaderField: "x-api-key")
         request.httpBody = requestBody
         print("Body \(String(decoding: requestBody, as: UTF8.self))")
         
@@ -412,13 +446,13 @@ class ApiClient: ObservableObject {
         let requestBody = try! jsonEncoder.encode(NoteApiRequest(token: body.token!, notes: body.note!.note, deviceId: deviceId, date: body.date, timezone: body.timezone))
         
         print("Calling notes api")
-        let url = URL(string: "\(endpoint)/notes")
+        let url = URL(string: "\(SystemConfig.Instance().http)/app/notes")
         
         var request = URLRequest(url: url!)
         request.httpMethod = "PUT"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.setValue(apiKey, forHTTPHeaderField: "x-api-key")
+        request.setValue(SystemConfig.Instance().apiKey, forHTTPHeaderField: "x-api-key")
         request.httpBody = requestBody
         
         let session = URLSession.shared
@@ -456,4 +490,5 @@ class ApiClient: ObservableObject {
         }
         return success!
     }
+
 }

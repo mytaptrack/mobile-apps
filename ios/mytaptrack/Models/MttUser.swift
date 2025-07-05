@@ -89,7 +89,11 @@ class MttUser: ObservableObject {
     
     init() {
         self._authTask = Task {
-            await getSession(true)
+            do {
+                return await getSession(true)
+            } catch {
+                print("Error during auth session retrieval: \(error)")
+            }
         }
         
         network.pathUpdateHandler = { path in
@@ -162,7 +166,10 @@ class MttUser: ObservableObject {
             return false
         } else {
             do {
-                let user = try? await Amplify.Auth.getCurrentUser()
+                var user: AuthUser? = nil
+                if(SystemConfig.Instance().amplifyConfigured) {
+                    user = try? await Amplify.Auth.getCurrentUser()
+                }
                 DispatchQueue.main.async {
                     self.user = user
                 }

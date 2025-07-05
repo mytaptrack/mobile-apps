@@ -20,7 +20,6 @@
 		234D24342BD5E22A008C9205 /* SignIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = 234D24332BD5E22A008C9205 /* SignIn.swift */; };
 		2351C48B2D9B81DA00383D61 /* SettingsQRScanView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2351C48A2D9B81DA00383D61 /* SettingsQRScanView.swift */; };
 		23589CDD2BD7400C00FF0FF4 /* MttUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23589CDC2BD7400C00FF0FF4 /* MttUser.swift */; };
-		23589CDF2BD7481100FF0FF4 /* amplifyconfiguration.json in Resources */ = {isa = PBXBuildFile; fileRef = 23589CDE2BD7481100FF0FF4 /* amplifyconfiguration.json */; };
 		235E46252C0B668D00D8B70E /* BehaviorEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235E46242C0B668D00D8B70E /* BehaviorEditView.swift */; };
 		235E46282C0B68C300D8B70E /* QLStudent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235E46272C0B68C300D8B70E /* QLStudent.swift */; };
 		235E462A2C0B6A3700D8B70E /* QLUser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 235E46292C0B6A3700D8B70E /* QLUser.swift */; };
@@ -41,6 +40,7 @@
 		238909762C3747CB003AD95D /* ActivityBehaviorTracked.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238909752C3747CB003AD95D /* ActivityBehaviorTracked.swift */; };
 		238909782C374A1B003AD95D /* DurationPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238909772C374A1B003AD95D /* DurationPicker.swift */; };
 		2389097A2C3840E6003AD95D /* ActivityTimeRangeSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238909792C3840E6003AD95D /* ActivityTimeRangeSelector.swift */; };
+		238E26562E18970C00FF9FB0 /* SystemConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 238E26552E18970C00FF9FB0 /* SystemConfig.swift */; };
 		2390C80C2A3944BF00423528 /* RNCryptor in Frameworks */ = {isa = PBXBuildFile; productRef = 2390C80B2A3944BF00423528 /* RNCryptor */; };
 		2390C8102A3AC61000423528 /* MultiSelectItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2390C80F2A3AC61000423528 /* MultiSelectItem.swift */; };
 		2390C8122A3ADA1C00423528 /* ServiceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2390C8112A3ADA1C00423528 /* ServiceView.swift */; };
@@ -84,7 +84,7 @@
 		257AD7812948349C00820DAD /* IOSUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD7802948349C00820DAD /* IOSUITests.swift */; };
 		257AD7832948349C00820DAD /* IOSUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD7822948349C00820DAD /* IOSUITestsLaunchTests.swift */; };
 		257AD796294834E600820DAD /* IOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD795294834E600820DAD /* IOSApp.swift */; };
-		257AD7A02948370E00820DAD /* Tracking.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD79A2948370E00820DAD /* Tracking.swift */; };
+		257AD7A02948370E00820DAD /* TrackingTargets.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD79A2948370E00820DAD /* TrackingTargets.swift */; };
 		257AD7A12948370E00820DAD /* MttTarget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD79B2948370E00820DAD /* MttTarget.swift */; };
 		257AD7A22948370E00820DAD /* TrackingGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD79C2948370E00820DAD /* TrackingGroup.swift */; };
 		257AD7A32948370E00820DAD /* MttBehavior.swift in Sources */ = {isa = PBXBuildFile; fileRef = 257AD79D2948370E00820DAD /* MttBehavior.swift */; };
@@ -133,7 +133,6 @@
 		234D24332BD5E22A008C9205 /* SignIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignIn.swift; sourceTree = "<group>"; };
 		2351C48A2D9B81DA00383D61 /* SettingsQRScanView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsQRScanView.swift; sourceTree = "<group>"; };
 		23589CDC2BD7400C00FF0FF4 /* MttUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MttUser.swift; sourceTree = "<group>"; };
-		23589CDE2BD7481100FF0FF4 /* amplifyconfiguration.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = amplifyconfiguration.json; sourceTree = "<group>"; };
 		235E46242C0B668D00D8B70E /* BehaviorEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BehaviorEditView.swift; sourceTree = "<group>"; };
 		235E46272C0B68C300D8B70E /* QLStudent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLStudent.swift; sourceTree = "<group>"; };
 		235E46292C0B6A3700D8B70E /* QLUser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QLUser.swift; sourceTree = "<group>"; };
@@ -154,6 +153,7 @@
 		238909752C3747CB003AD95D /* ActivityBehaviorTracked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityBehaviorTracked.swift; sourceTree = "<group>"; };
 		238909772C374A1B003AD95D /* DurationPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DurationPicker.swift; sourceTree = "<group>"; };
 		238909792C3840E6003AD95D /* ActivityTimeRangeSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityTimeRangeSelector.swift; sourceTree = "<group>"; };
+		238E26552E18970C00FF9FB0 /* SystemConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemConfig.swift; sourceTree = "<group>"; };
 		2390C80F2A3AC61000423528 /* MultiSelectItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiSelectItem.swift; sourceTree = "<group>"; };
 		2390C8112A3ADA1C00423528 /* ServiceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceView.swift; sourceTree = "<group>"; };
 		2390C8132A3ADC9C00423528 /* MttService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MttService.swift; sourceTree = "<group>"; };
@@ -188,7 +188,7 @@
 		257AD7802948349C00820DAD /* IOSUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSUITests.swift; sourceTree = "<group>"; };
 		257AD7822948349C00820DAD /* IOSUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSUITestsLaunchTests.swift; sourceTree = "<group>"; };
 		257AD795294834E600820DAD /* IOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSApp.swift; sourceTree = "<group>"; };
-		257AD79A2948370E00820DAD /* Tracking.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Tracking.swift; sourceTree = "<group>"; };
+		257AD79A2948370E00820DAD /* TrackingTargets.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrackingTargets.swift; sourceTree = "<group>"; };
 		257AD79B2948370E00820DAD /* MttTarget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MttTarget.swift; sourceTree = "<group>"; };
 		257AD79C2948370E00820DAD /* TrackingGroup.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = TrackingGroup.swift; sourceTree = "<group>"; };
 		257AD79D2948370E00820DAD /* MttBehavior.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MttBehavior.swift; sourceTree = "<group>"; };
@@ -407,7 +407,6 @@
 				257AD7692948349B00820DAD /* Assets.xcassets */,
 				257AD76B2948349B00820DAD /* Preview Content */,
 				256885C32967A6BB009B1F0A /* Launch Screen.storyboard */,
-				23589CDE2BD7481100FF0FF4 /* amplifyconfiguration.json */,
 			);
 			path = mytaptrack;
 			sourceTree = "<group>";
@@ -450,9 +449,10 @@
 				257AD79B2948370E00820DAD /* MttTarget.swift */,
 				252767E629528BCC0001EA6F /* SentMessage.swift */,
 				23A3619A2BF58F94003EE8BC /* Student.swift */,
-				257AD79A2948370E00820DAD /* Tracking.swift */,
+				257AD79A2948370E00820DAD /* TrackingTargets.swift */,
 				257AD79C2948370E00820DAD /* TrackingGroup.swift */,
 				23589CDC2BD7400C00FF0FF4 /* MttUser.swift */,
+				238E26552E18970C00FF9FB0 /* SystemConfig.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -632,7 +632,6 @@
 				256885C42967A6BB009B1F0A /* Launch Screen.storyboard in Resources */,
 				257AD76D2948349B00820DAD /* Preview Assets.xcassets in Resources */,
 				257AD76A2948349B00820DAD /* Assets.xcassets in Resources */,
-				23589CDF2BD7481100FF0FF4 /* amplifyconfiguration.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -667,6 +666,7 @@
 				238909672C273DA4003AD95D /* UserView.swift in Sources */,
 				235E46252C0B668D00D8B70E /* BehaviorEditView.swift in Sources */,
 				231A3D362C20EE5600ADD177 /* NoteInputView.swift in Sources */,
+				238E26562E18970C00FF9FB0 /* SystemConfig.swift in Sources */,
 				239487AA2CD2A0AA00A3745C /* SentItemSummary.swift in Sources */,
 				257AD7B4294841FD00820DAD /* StudentListView.swift in Sources */,
 				238909722C37314B003AD95D /* ActivityBehavior.swift in Sources */,
@@ -686,7 +686,7 @@
 				235E46302C0B6FD300D8B70E /* QLLicense.swift in Sources */,
 				23640EA72C865B6700E06888 /* EncryptString.swift in Sources */,
 				2390C81D2A3D747100423528 /* MultiService.swift in Sources */,
-				257AD7A02948370E00820DAD /* Tracking.swift in Sources */,
+				257AD7A02948370E00820DAD /* TrackingTargets.swift in Sources */,
 				239487AC2CD2A64A00A3745C /* SentList.swift in Sources */,
 				2389096B2C2F73F8003AD95D /* TextInput.swift in Sources */,
 				235E46342C0B778A00D8B70E /* QLCommon.swift in Sources */,
@@ -922,7 +922,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mytaptrack/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = mytaptrack;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This application requires the camera to capture qrcodes";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses voice comprehension to allow notes to be spoken and converted to text";
@@ -966,7 +966,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = mytaptrack/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = mytaptrack;
-				INFOPLIST_KEY_LSApplicationCategoryType = "";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "This application requires the camera to capture qrcodes";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "This app uses voice comprehension to allow notes to be spoken and converted to text";

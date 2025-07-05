@@ -134,7 +134,7 @@ class DataSendManager: ObservableObject {
             note: nil,
             remove: false
         )
-        print("Making track request \(endpoint)")
+        print("Making track request \(SystemConfig.Instance().http)")
 
         DispatchQueue.main.async {
             self._queue.append(body)
@@ -146,7 +146,7 @@ class DataSendManager: ObservableObject {
     }
     
     public func trackWithQL(data: QLMessageQueueItem) {
-        print("Making track request \(endpoint)");
+        print("Making track request \(SystemConfig.Instance().http)");
 
         DispatchQueue.main.async {
             self._queue.append(data);
@@ -197,7 +197,7 @@ class DataSendManager: ObservableObject {
         }
         
         if(requestBody != nil) {
-            print("Removing track request \(endpoint)");
+            print("Removing track request \(SystemConfig.Instance().http)");
             
             self._queue.append(requestBody!);
             print("trackingPending \(self._queue.count)");
@@ -275,7 +275,7 @@ class DataSendManager: ObservableObject {
             note: nil,
             remove: false)
         
-        print("Making track request \(endpoint)");
+        print("Making track request \(SystemConfig.Instance().http)");
 
         self._queue.append(body);
         self._sentItems.append(body);

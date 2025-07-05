@@ -144,3 +144,16 @@ class QLMessageQueueItem: IMessageQueueItem {
         fatalError("init(from:) has not been implemented")
     }
 }
+
+class QRCodeEndpointsConfig: Codable {
+    var http: String = ""
+    var key: String = ""
+    var authConfig: String = ""
+    var graphql: String = ""
+
+    init(http: String, key: String, authConfig: String) {
+        self.http = http
+        self.key = key
+        self.authConfig = authConfig
+    }
+}

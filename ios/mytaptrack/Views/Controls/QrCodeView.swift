@@ -25,7 +25,7 @@ struct QrCodeView: View {
                     data.append(item.string);
                 }
                 print("QR data \(data)");
-                self.tracking.addToken(token: data.joined());
+                self.tracking.addToken(tokenUrl: data.joined());
                 self.onComplete();
             }
             Button("Cancel") {
