@@ -14,8 +14,8 @@ android {
         applicationId "com.mytaptrack"
         minSdk 33
         targetSdk 36
-        versionCode 63
-        versionName "3.7"
+        versionCode 64
+        versionName "3.8"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
