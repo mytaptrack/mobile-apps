@@ -18,6 +18,18 @@ var utcDateFormatter = DateFormatter()
 
 class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey : Any]? = nil) -> Bool {
+        print("AppDelegate: application(_:didFinishLaunchingWithOptions:) called")
+        
+        // Check if app was launched with a URL
+        if let url = launchOptions?[UIApplication.LaunchOptionsKey.url] as? URL {
+            print("AppDelegate: App launched with URL: \(url)")
+            print("AppDelegate: URL scheme: \(url.scheme ?? "nil")")
+            print("AppDelegate: URL host: \(url.host ?? "nil")")
+            print("AppDelegate: URL absoluteString: \(url.absoluteString)")
+        } else {
+            print("AppDelegate: App launched without URL")
+        }
+        
         print("Constructing date format");
         utcDateFormatter.dateStyle = .medium
         utcDateFormatter.timeStyle = .medium
@@ -41,10 +53,34 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     }
     
     func application(_ application: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey : Any] = [:]) -> Bool {
-        // Handle URL opening here
-        print("App opened with URL: \(url)")
-        // Add your URL handling logic here
-        return true
+        print("AppDelegate: application(_:open:options:) called with URL: \(url)")
+        print("AppDelegate: URL scheme: \(url.scheme ?? "nil")")
+        print("AppDelegate: URL host: \(url.host ?? "nil")")
+        print("AppDelegate: URL absoluteString: \(url.absoluteString)")
+        print("AppDelegate: Options: \(options)")
+        
+        // Use the shared URL handler
+        let result = URLHandler.shared.handleURL(url)
+        print("AppDelegate: URL handling result: \(result)")
+        return result
+    }
+    
+    func application(_ application: UIApplication, continue userActivity: NSUserActivity, restorationHandler: @escaping ([UIUserActivityRestoring]?) -> Void) -> Bool {
+        print("AppDelegate: application(_:continue:restorationHandler:) called")
+        print("AppDelegate: User activity type: \(userActivity.activityType)")
+        
+        if let url = userActivity.webpageURL {
+            print("AppDelegate: User activity URL: \(url)")
+            print("AppDelegate: URL scheme: \(url.scheme ?? "nil")")
+            print("AppDelegate: URL host: \(url.host ?? "nil")")
+            print("AppDelegate: URL absoluteString: \(url.absoluteString)")
+            
+            let result = URLHandler.shared.handleURL(url)
+            print("AppDelegate: User activity URL handling result: \(result)")
+            return result
+        }
+        
+        return false
     }
     
     func application(
@@ -81,7 +117,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             let targets = TrackingTargets.Instance()
             do {
                 try await targets.load()
-                //            targets.loadDemo()
+                // targets.loadDemo()
             } catch {
                 print(error)
             }
@@ -97,7 +133,6 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
               //3
                 print("Permission granted: \(granted)")
                 guard granted else {
-//                    self.loadDeviceSettings(token: "5987e94a6bd4e467a326c92df170aa7ec5d7c264b09ab704313dc43cc5238793")
                     self.loadDeviceSettings(token: "")
                     return
                 }

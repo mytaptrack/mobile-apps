@@ -24,20 +24,23 @@ struct ContentView: View {
     var body: some View {
         VStack {
             if(self.tracking.loaded && !inBackground) {
-                TabView() {
+                TabView(selection: $tabSelection) {
                     HomeView()
                         .tabItem {
                             Label("Home", systemImage: "house")
-                        };
+                        }
+                        .tag(0)
                     SentView()
                         .tabItem {
                             Label("Sent", systemImage: "mail.stack")
                         }
                         .badge(self._api.pendingCount)
+                        .tag(1)
                     SettingsView()
                         .tabItem {
                             Label("Settings", systemImage: "gear")
                         }
+                        .tag(2)
                 }
             } else {
                 VStack {
@@ -50,20 +53,49 @@ struct ContentView: View {
                     }
                 }
             }
-        }.onChange(of: phase) {
-            print(phase)
+        }
+        .onChange(of: phase) {
+            print("ContentView: Scene phase changed to: \(phase)")
             switch(phase) {
             case .background:
+                print("ContentView: App entering background")
                 self.inBackground = true
                 break
             case .inactive:
+                print("ContentView: App becoming inactive")
                 self.inBackground = true
                 break
-            default:
+            case .active:
+                print("ContentView: App becoming active")
                 self.inBackground = false
+                break
+            @unknown default:
+                print("ContentView: Unknown scene phase: \(phase)")
                 break
             }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .navigateToHome)) { _ in
+            print("ContentView: Received navigateToHome notification")
+            print("ContentView: Current tab selection: \(tabSelection)")
+            tabSelection = 0
+            print("ContentView: Changed tab selection to: \(tabSelection)")
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .navigateToSettings)) { _ in
+            print("ContentView: Received navigateToSettings notification")
+            print("ContentView: Current tab selection: \(tabSelection)")
+            tabSelection = 2
+            print("ContentView: Changed tab selection to: \(tabSelection)")
+        }
+        .onOpenURL { incomingUrl in
+            self.handleIncomingURL(incomingUrl)
+        }
+    }
+    
+    /// Handles the incoming URL and performs validations before acknowledging.
+    private func handleIncomingURL(_ url: URL) {
+        print("Incoming URL: " + url.absoluteString)
+        let result = URLHandler.shared.handleURL(url)
+        print("AppDelegate: URL handling result: \(result)")
     }
     
     init(_ loaded: Bool = false) {

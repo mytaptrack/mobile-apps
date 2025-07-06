@@ -303,3 +303,7 @@
 "./android/app/src/main/res/layout/fragment_home_no_students.xml"
 "./requirements/ai/url_scheme_android_settings.md"
 "./ios/mytaptrack/Models/SystemConfig.swift"
+"./ios/mytaptrack/Models/TrackingTargets.swift"
+"./requirements/ai/url_scheme_ios_implementation.md"
+"./ios/mytaptrack/URLHandler.swift"
+"./requirements/ai/ios_background_url_handling.md"
